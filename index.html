@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance charts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="title">Performance charts</h1><p id="sub"></p></header>
+<main>
+<p class="note" id="error" role="alert" hidden></p>
+<form id="connect" autocomplete="off" hidden>
+<label>Repository<input id="repo" placeholder="owner/name" autocapitalize="none" spellcheck="false" required></label>
+<label>Key, read only<input id="key" type="password" autocomplete="off" required></label>
+<button class="main">Show the charts</button>
+<p>The key stays in this browser and is sent only to GitHub. Do not do this on a shared computer.</p>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Make a key on GitHub</a>.</li><li>In "Repository access", choose "Only select repositories" and pick one.</li><li>In "Permissions", add "Contents" as "Read-only".</li></ol>
+</form>
+<div id="charts" hidden>
+<div class="now" id="now"></div>
+<div class="tabs" role="group" aria-label="View"><button id="time" aria-pressed="true">Over time</button><button id="two" aria-pressed="false">Compare two</button></div>
+<fieldset id="tests"><legend>Tests</legend></fieldset>
+<div id="traits"></div>
+<fieldset id="pcs"><legend>Computers</legend></fieldset>
+<div id="picks" hidden><div class="two"><label>Version<select id="b"></select></label><label>Against<select id="a"></select></label></div><p class="note" id="fair"></p></div>
+<p class="soft" id="how"></p>
+<div class="grid" id="grid"></div>
+<section id="one"></section>
+</div>
+<div class="projects" id="projects" hidden><label>Project<select id="project"></select></label><button id="again">Read again</button><button id="add">Add a project</button><button id="forget">Forget this one</button></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
